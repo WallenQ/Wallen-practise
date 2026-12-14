@@ -31,10 +31,10 @@ public class MyServer {
                         protected void initChannel(SocketChannel ch) throws Exception {
                             ChannelPipeline pipeline = ch.pipeline();
                             pipeline.addLast(new IdleStateHandler(3,5,7, TimeUnit.SECONDS));
-                            pipeline.addLast(null);
+                            pipeline.addLast(new MyServerHandler());
                         }
                     });
-            ChannelFuture channelFuture = serverBootstrap.bind(10801).sync();
+            ChannelFuture channelFuture = serverBootstrap.bind(10800).sync();
             channelFuture.channel().closeFuture().sync();
         } catch (Exception e) {
             e.printStackTrace();

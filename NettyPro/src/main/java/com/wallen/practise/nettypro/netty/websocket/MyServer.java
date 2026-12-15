@@ -44,7 +44,7 @@ public class MyServer {
                             //将http协议升级为ws协议，保持长连接
                             pipeline.addLast(new WebSocketServerProtocolHandler("/"));
                             //自定义
-                            pipeline.addLast(null);
+                            pipeline.addLast(new MyTextWebSocketFraneHandler());
                         }
                     });
             ChannelFuture channelFuture = serverBootstrap.bind(10800).sync();
